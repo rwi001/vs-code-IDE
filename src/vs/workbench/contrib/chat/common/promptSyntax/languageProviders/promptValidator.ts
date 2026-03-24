@@ -223,7 +223,7 @@ export class PromptValidator {
 						break;
 					case PromptsType.agent:
 						if (target === Target.GitHubCopilot) {
-							report(toMarker(localize('promptValidator.unknownAttribute.github-agent', "Attribute '{0}' is not supported in custom GitHub Copilot agent files. Supported: {1}.", attribute.key, supportedNames.value), attribute.range, MarkerSeverity.Warning));
+							report(toMarker(localize('promptValidator.unknownAttribute.github-agent', "Attribute '{0}' is not supported in custom CogniAI agent files. Supported: {1}.", attribute.key, supportedNames.value), attribute.range, MarkerSeverity.Warning));
 						} else if (target === Target.Claude) {
 							// ignore for now as we don't have a full list of supported attributes for claude target
 						} else {
@@ -876,11 +876,11 @@ export function getAttributeDescription(attributeName: string, promptType: Promp
 
 // The list of tools known to be used by GitHub Copilot custom agents
 export const knownGithubCopilotTools = [
-	{ name: SpecedToolAliases.execute, description: localize('githubCopilot.execute', 'Execute commands') },
-	{ name: SpecedToolAliases.read, description: localize('githubCopilot.read', 'Read files') },
-	{ name: SpecedToolAliases.edit, description: localize('githubCopilot.edit', 'Edit files') },
-	{ name: SpecedToolAliases.search, description: localize('githubCopilot.search', 'Search files') },
-	{ name: SpecedToolAliases.agent, description: localize('githubCopilot.agent', 'Use subagents') },
+	{ name: SpecedToolAliases.execute, description: localize('githubCopilot.execute', 'Execute commands via CogniAI') },
+	{ name: SpecedToolAliases.read, description: localize('githubCopilot.read', 'Read files with CogniAI') },
+	{ name: SpecedToolAliases.edit, description: localize('githubCopilot.edit', 'Edit files with CogniAI') },
+	{ name: SpecedToolAliases.search, description: localize('githubCopilot.search', 'Search files via CogniAI') },
+	{ name: SpecedToolAliases.agent, description: localize('githubCopilot.agent', 'Use CogniAI subagents') },
 ];
 
 export interface IValueEntry {
