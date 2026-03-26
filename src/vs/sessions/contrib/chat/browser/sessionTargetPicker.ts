@@ -121,6 +121,8 @@ function getTargetLabel(provider: AgentSessionProviders): string {
 			return 'Codex';
 		case AgentSessionProviders.Growth:
 			return 'Growth';
+		case AgentSessionProviders.CogniAI:
+			return 'CogniAI';
 	}
 }
 

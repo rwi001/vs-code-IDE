@@ -110,6 +110,22 @@ app.post('/ai/skills', (_req: Request, res: Response) => {
 	res.json({ skills });
 });
 
+// --- Embeddings Calculation Endpoint ---
+app.post('/embeddings', async (req: Request, res: Response) => {
+	const { texts } = req.body;
+	if (!texts || !Array.isArray(texts)) {
+		return res.status(400).json({ error: 'Missing or invalid "texts" array' });
+	}
+
+	try {
+		const vectors = await AiService.generateEmbeddings(texts);
+		res.json({ vectors });
+	} catch (err: unknown) {
+		const message = err instanceof Error ? err.message : String(err);
+		res.status(500).json({ error: message });
+	}
+});
+
 // --- Indexing Endpoint ---
 app.post('/embeddings/index', async (req: Request, res: Response) => {
 	const { projectId, chunks } = req.body; // chunks: Array of { text, metadata }
